@@ -1,7 +1,6 @@
 package com.devconnect.DevConnect.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDateTime;
@@ -20,8 +19,8 @@ public class HealthController {
     public Map<String, Object> getStatus() {
         Map<String, Object> map = new HashMap<>();
         map.put("Status", "Live and Healthy");
-        map.put("Application : ","DevConnect");
-        map.put("Version : ","1.0.0");
+        map.put("Application", "DevConnect");
+        map.put("Version", "1.0.0");
         map.put("DateTime", LocalDateTime.now());
 
         return map;

@@ -16,6 +16,8 @@ public interface DeveloperService {
 
     public List<Developer> getDevelopersBySkill(String skill);
 
+    public List<Developer> searchDevelopers(String skill, String name, int count);
+
     public Developer createDeveloper(Developer newDeveloper);
 
     public Developer getDeveloperByEmail(String email);

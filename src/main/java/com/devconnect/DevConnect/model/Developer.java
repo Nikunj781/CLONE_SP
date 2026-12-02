@@ -17,6 +17,7 @@ public class Developer {
 
     public Developer() {
         this.createdAt = LocalDateTime.now();
+        this.skills = new ArrayList<>();
     }
 
     public Developer(String name, String email, String phoneNumber) {
@@ -64,20 +65,52 @@ public class Developer {
     public List<String> getSkills() {
         return skills;
     }
-//    public void setSkills(List<String> skills) {
-//        this.skills = skills;
-//    }
+
+    public void setSkills(List<String> skills) {
+        this.skills = skills != null ? new ArrayList<>(skills) : new ArrayList<>();
+    }
+
+    public String getLinkedInURL() {
+        return linkedInURL;
+    }
+
+    public void setLinkedInURL(String linkedInURL) {
+        this.linkedInURL = linkedInURL;
+    }
+
+    public String getGitHubURL() {
+        return gitHubURL;
+    }
+
+    public void setGitHubURL(String gitHubURL) {
+        this.gitHubURL = gitHubURL;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
 
     public void addSkills(List<String> skills) {
-        if(this.skills == null) {
+        if (skills == null) {
+            return;
+        }
+        if (this.skills == null) {
             this.skills = new ArrayList<>();
         }
-
-        this.skills.addAll(skills);
+        for (String skill : skills) {
+            addSkill(skill);
+        }
     }
 
     public void addSkill(String skill) {
-        if(this.skills == null) {
+        if (skill == null || skill.isBlank()) {
+            return;
+        }
+        if (this.skills == null) {
             this.skills = new ArrayList<>();
         }
         this.skills.add(skill);

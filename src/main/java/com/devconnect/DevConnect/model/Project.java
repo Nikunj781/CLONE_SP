@@ -1,6 +1,7 @@
 package com.devconnect.DevConnect.model;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Project {
@@ -13,6 +14,12 @@ public class Project {
     private String githubUrl;
     private List<Long> members;
     private LocalDateTime createdAt;
+
+    public Project() {
+        this.skills = new ArrayList<>();
+        this.members = new ArrayList<>();
+        this.createdAt = LocalDateTime.now();
+    }
 
 
     public Long getProjectId() {
@@ -44,7 +51,7 @@ public class Project {
     }
 
     public void setSkills(List<String> skills) {
-        this.skills = skills;
+        this.skills = skills != null ? new ArrayList<>(skills) : new ArrayList<>();
     }
 
     public Long getOwnerId() {
@@ -68,7 +75,7 @@ public class Project {
     }
 
     public void setMembers(List<Long> members) {
-        this.members = members;
+        this.members = members != null ? new ArrayList<>(members) : new ArrayList<>();
     }
 
     public LocalDateTime getCreatedAt() {

@@ -1,8 +1,6 @@
 package com.devconnect.DevConnect.service;
 
 import com.devconnect.DevConnect.model.Project;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
